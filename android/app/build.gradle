@@ -1,0 +1,116 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withReader('UTF-8') { reader ->
+        localProperties.load(reader)
+    }
+}
+
+def flutterVersionCode = localProperties.getProperty('flutter.versionCode')
+if (flutterVersionCode == null) {
+    flutterVersionCode = '1'
+}
+
+def flutterVersionName = localProperties.getProperty('flutter.versionName')
+if (flutterVersionName == null) {
+    flutterVersionName = '1.0'
+}
+
+// Signing configs
+def signingProps = new Properties()
+def signingPropertiesFile = rootProject.file('key.properties')
+if (signingPropertiesFile.exists()) {
+    signingPropertiesFile.withReader('UTF-8') { reader ->
+        signingProps.load(reader)
+    }
+}
+
+
+android {
+    compileSdk flutter.compileSdkVersion
+    ndkVersion flutter.ndkVersion
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    kotlinOptions {
+        jvmTarget = '1.8'
+    }
+
+    sourceSets {
+        main.java.srcDirs += 'src/main/kotlin'
+    }
+
+    defaultConfig {
+        minSdkVersion flutter.minSdkVersion
+        targetSdkVersion flutter.targetSdkVersion
+        versionCode flutterVersionCode.toInteger()
+        versionName flutterVersionName
+        multiDexEnabled true
+    }
+
+    
+    signingConfigs {
+        release {
+            keyAlias signingProps['keyAlias']
+            keyPassword signingProps['keyPassword']
+            storeFile signingProps['storeFile'] ? file(signingProps['storeFile']) : null
+            storePassword signingProps['storePassword']
+        }
+        
+    }
+
+     buildTypes {
+        release {
+            signingConfig signingConfigs.release
+        }
+    }
+
+    flavorDimensions "co", "env"
+    productFlavors {
+         r2o {
+            dimension "co"
+            applicationId "com.r2omm.backoffice"
+             ext.name = "BackOffice"
+        }
+        smgf {
+            dimension "co"
+            applicationId "com.smgf.backoffice"
+             ext.name = "Zay"
+        }
+        dev {
+            dimension "env"
+            applicationIdSuffix ".dev"
+            versionName flutterVersionName + "-dev"
+            ext.name = "Dev"
+            signingConfig signingConfigs.debug
+        }
+        prod {
+            dimension "env"
+            ext.name = ""
+            signingConfig signingConfigs.release
+        }
+    }
+
+      applicationVariants.all { variant ->
+         def co = variant.productFlavors[0]
+         def buildType = variant.productFlavors[1]
+        variant.resValue "string", "app_name", "${co.ext.name} ${buildType.ext.name}"
+     }
+}
+
+flutter {
+    source '../..'
+}
+
+dependencies {
+    implementation "androidx.multidex:multidex:2.0.1"
+}
