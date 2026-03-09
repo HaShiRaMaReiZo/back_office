@@ -45,8 +45,10 @@ class ApiClient {
       dio.interceptors.add(PrettyDioLogger(requestBody: true));
     }
 
-    // Isolate JSON decode
-    (dio.transformer as DefaultTransformer).jsonDecodeCallback = parseJson;
+    // Isolate JSON decode (Dio 5.5+ uses FusedTransformer by default; use BackgroundTransformer for custom callback)
+    final transformer = BackgroundTransformer();
+    transformer.jsonDecodeCallback = parseJson;
+    dio.transformer = transformer;
 
     return dio;
   }

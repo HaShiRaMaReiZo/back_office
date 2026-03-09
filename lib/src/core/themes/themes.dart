@@ -49,12 +49,12 @@ class Themes {
         color: colorScheme.secondaryContainer,
         centerTitle: false,
       ),
-      tabBarTheme: TabBarTheme(
-       labelColor: colorScheme.secondary,
+      tabBarTheme: TabBarThemeData(
+        labelColor: colorScheme.secondary,
         unselectedLabelColor: colorScheme.onSurfaceVariant,
       ),
 
-      cardTheme: CardTheme(shape: kRoundedRectangleBorder16),
+      cardTheme: CardThemeData(shape: kRoundedRectangleBorder16),
       inputDecorationTheme: InputDecorationTheme(
         isDense: true,
         contentPadding: kPaddingHorizontal16 + kPaddingVertical12,

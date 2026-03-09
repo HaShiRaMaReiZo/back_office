@@ -1,6 +1,6 @@
 import 'package:back_officemape/src/core/base/error.dart';
+import 'package:back_officemape/src/core/localization/app_localizations.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 List<Locale> get supportedLocales => AppLocalizations.supportedLocales;
 

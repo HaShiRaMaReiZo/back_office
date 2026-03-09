@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:image_gallery_saver/image_gallery_saver.dart';
+import 'package:image_gallery_saver_plus/image_gallery_saver_plus.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:signature/signature.dart';
 
@@ -160,7 +160,7 @@ class _SignatureResourceDialogState extends State<SignatureResourceDialog> {
     // }
     // savedImage.writeAsBytes(signature!);
 
-    await ImageGallerySaver.saveImage(
+    await ImageGallerySaverPlus.saveImage(
       signature!,
       quality: 60,
       name: 'signature',

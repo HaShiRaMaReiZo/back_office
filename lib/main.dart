@@ -3,9 +3,9 @@ import 'package:back_officemape/src/core/widgets/location/show_location_permissi
 import 'package:flutter/material.dart';
 import 'package:loader_overlay/loader_overlay.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import 'package:back_officemape/src/core/core.dart';
+import 'package:back_officemape/src/core/localization/app_localizations.dart';
 import 'package:provider/single_child_widget.dart';
 
 void main() {

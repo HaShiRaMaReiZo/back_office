@@ -37,16 +37,9 @@ class _ImageInputWidgetState extends State<ImageInputWidget> {
     CroppedFile? croppedFile;
 
     if (_pickImage != null) {
-      final imageCropper = new ImageCropper();
+      final imageCropper = ImageCropper();
       croppedFile = await imageCropper.cropImage(
         sourcePath: _pickImage.path,
-        aspectRatioPresets: [
-          CropAspectRatioPreset.square,
-          CropAspectRatioPreset.ratio3x2,
-          CropAspectRatioPreset.original,
-          CropAspectRatioPreset.ratio4x3,
-          CropAspectRatioPreset.ratio16x9,
-        ],
         uiSettings: [
           AndroidUiSettings(
             toolbarTitle: 'Cropper',
@@ -54,6 +47,13 @@ class _ImageInputWidgetState extends State<ImageInputWidget> {
             toolbarWidgetColor: Colors.white,
             initAspectRatio: CropAspectRatioPreset.original,
             lockAspectRatio: false,
+            aspectRatioPresets: [
+              CropAspectRatioPreset.square,
+              CropAspectRatioPreset.ratio3x2,
+              CropAspectRatioPreset.original,
+              CropAspectRatioPreset.ratio4x3,
+              CropAspectRatioPreset.ratio16x9,
+            ],
           ),
           IOSUiSettings(
             minimumAspectRatio: 1.0,
