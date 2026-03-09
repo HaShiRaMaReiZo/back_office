@@ -22,9 +22,8 @@ class AuthInterceptor extends Interceptor {
   }
 
   @override
-  void onError(DioException err, ErrorInterceptorHandler handler) {
-    if (err.type == DioExceptionType.badResponse &&
-        err.response?.statusCode == 401) {
+  void onError(DioError err, ErrorInterceptorHandler handler) {
+    if (err.type == DioErrorType.response && err.response?.statusCode == 401) {
       _authProvider.logout();
     }
     super.onError(err, handler);

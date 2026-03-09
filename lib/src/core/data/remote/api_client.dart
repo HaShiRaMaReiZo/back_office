@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
@@ -14,14 +13,6 @@ class ApiClient {
   static const int _connectTimeout = 30 * 1000;
   static const int _sendTimeout = 90 * 1000;
   static const int _receiveTimeout = 90 * 1000;
-
-  static _parseAndDecode(String response) {
-    return jsonDecode(response);
-  }
-
-  static parseJson(String text) {
-    return compute(_parseAndDecode, text);
-  }
 
   static initialize(LocalAuthProvider authProvider) {
     _authProvider = authProvider;
@@ -44,11 +35,6 @@ class ApiClient {
     if (kDebugMode) {
       dio.interceptors.add(PrettyDioLogger(requestBody: true));
     }
-
-    // Isolate JSON decode (Dio 5.5+ uses FusedTransformer by default; use BackgroundTransformer for custom callback)
-    final transformer = BackgroundTransformer();
-    transformer.jsonDecodeCallback = parseJson;
-    dio.transformer = transformer;
 
     return dio;
   }

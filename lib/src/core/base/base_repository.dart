@@ -22,9 +22,9 @@ mixin BaseRepository {
       final Data data = await handleDataRequest();
       final Result result = await handleDataResponse(data);
       return SuccessDataResponse(result);
-    } on DioException catch (error) {
+    } on DioError catch (error) {
       final result = error.parseError;
-      AppLogger.e(error.message ?? 'Dio Error', error.stackTrace);
+      AppLogger.e(error.message, error.stackTrace);
       return result.fold((l) => FailedDataResponse(l),
           (r) => FailedDataResponse('', error: AppError(r)));
     } on AppError catch (error) {
@@ -37,21 +37,21 @@ mixin BaseRepository {
   }
 }
 
-extension DioErrorX on DioException {
+extension DioErrorX on DioError {
   Either<String, AppErrorType> get parseError {
     AppErrorType errorType;
     String? message;
     switch (type) {
-      case DioExceptionType.connectionTimeout:
-      case DioExceptionType.receiveTimeout:
-      case DioExceptionType.sendTimeout:
+      case DioErrorType.connectTimeout:
+      case DioErrorType.receiveTimeout:
+      case DioErrorType.sendTimeout:
         errorType = AppErrorType.connectTimeout;
         break;
-      case DioExceptionType.badResponse:
+      case DioErrorType.response:
         errorType = _handleError(response?.statusCode);
         message = _parseErrorMessage(response?.data);
         break;
-      case DioExceptionType.connectionError:
+      case DioErrorType.other:
         if (error is SocketException) {
           /// No network connection error
           errorType = AppErrorType.noConnection;
